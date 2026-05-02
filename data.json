@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1777712157053",
+    "date": "2026-05-02",
+    "category": "food",
+    "amount": 250,
+    "note": ""
+  },
+  {
+    "id": "1777712176936",
+    "date": "2026-05-02",
+    "category": "transport",
+    "amount": 80,
+    "note": "捷運"
+  },
+  {
+    "id": "1777712271477",
+    "date": "2026-05-02",
+    "category": "transport",
+    "amount": 122,
+    "note": ""
+  },
+  {
+    "id": "1777712301854",
+    "date": "2026-05-02",
+    "category": "food",
+    "amount": 500,
+    "note": "晚餐"
+  }
+]

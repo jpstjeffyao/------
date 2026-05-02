@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinTrack - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#873cf9",
+                      "surface-dim": "#d9d9e6",
+                      "surface-tint": "#104af0",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-high": "#e7e7f4",
+                      "on-primary-fixed": "#001355",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c4c5d9",
+                      "on-secondary": "#ffffff",
+                      "primary": "#0040df",
+                      "surface-bright": "#fbf8ff",
+                      "tertiary-fixed-dim": "#d4bbff",
+                      "tertiary": "#6e0de0",
+                      "on-tertiary-container": "#f6ecff",
+                      "on-secondary-fixed-variant": "#802a00",
+                      "error": "#ba1a1a",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e2e1ef",
+                      "on-secondary-fixed": "#370e00",
+                      "surface-container-highest": "#e2e1ef",
+                      "outline": "#747688",
+                      "surface-container": "#ededfa",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#2d5bff",
+                      "primary-fixed-dim": "#b8c3ff",
+                      "on-surface": "#191b24",
+                      "background": "#fbf8ff",
+                      "surface": "#fbf8ff",
+                      "tertiary-fixed": "#ebdcff",
+                      "on-primary-fixed-variant": "#0035bd",
+                      "secondary-container": "#cd4800",
+                      "on-background": "#191b24",
+                      "secondary-fixed-dim": "#ffb59a",
+                      "on-primary-container": "#efefff",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "on-surface-variant": "#434656",
+                      "surface-container-low": "#f3f2ff",
+                      "inverse-surface": "#2e303a",
+                      "secondary-fixed": "#ffdbce",
+                      "on-tertiary-fixed": "#270058",
+                      "secondary": "#a33800",
+                      "primary-fixed": "#dde1ff",
+                      "on-tertiary-fixed-variant": "#5d00c2",
+                      "inverse-on-surface": "#f0effd",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#b8c3ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "20px": "20px"
+              },
+              "spacing": {
+                      "lg": "48px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "container-max": "1280px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "xl": "80px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "button": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-bold": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "button": [
+                              "16px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-bold": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-white dark:bg-slate-900 font-['Plus_Jakarta_Sans'] antialiased h-screen w-72 border-r fixed left-0 top-0 border-gray-100 dark:border-slate-800 shadow-[4px_0_24px_rgba(45,91,255,0.04)] hidden md:flex flex-col z-50">
+<div class="flex flex-col gap-8 p-6 w-full h-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xl">F</div>
+<div class="text-2xl font-extrabold tracking-tight text-blue-600 dark:text-blue-400">FinTrack</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-xl font-bold active:scale-[0.98] transform transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out rounded-xl active:scale-[0.98] transform transition-transform" href="#">
+<span class="material-symbols-outlined">add_box</span>
+                    Quick Entry
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out rounded-xl active:scale-[0.98] transform transition-transform" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+                    Transactions
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out rounded-xl active:scale-[0.98] transform transition-transform" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+                    Analytics
+                </a>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<div class="p-4 bg-surface-container-low rounded-xl flex items-center gap-3">
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover" data-alt="A close up portrait of a professional individual looking confident. The lighting is soft and studio-like, suitable for a corporate avatar. The background is a clean, minimal gradient. Colors are warm and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG0YiaHre2HWxE4BeigKV2xQ0h7EATI9dAuodiwkAyuGAdNIeSj1a3C5sX1rR4ZSDN6qznd7YpYu8nZvJw3IC0_xRnQiDFvWBNH0vSuA-FsliUeC-lbR4tdqhn4CRMFP4KIu6CxzzVmlqMxulwD7P6-fLwc7cZwirgXBZzG6UOLYIhi1OQ1-2bq1e25XDRt7kvxQ4Ifb9k3FyqYz3dVTZSlokl4qi5krcH4VeAeikM4CGWTkY3vF6532QFecOdtm89eUpMPbmwUAf6"/>
+<div class="flex flex-col">
+<span class="font-label-bold text-on-surface">Alex Chen</span>
+<span class="text-sm text-on-surface-variant">Premium Account</span>
+</div>
+</div>
+<button class="w-full py-3 bg-tertiary text-on-tertiary rounded-xl font-button shadow-sm hover:scale-105 transition-transform active:scale-95">Upgrade Pro</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-0 md:ml-72 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md font-['Plus_Jakarta_Sans'] text-blue-600 dark:text-blue-400 fixed top-0 right-0 w-full md:w-[calc(100%-18rem)] h-20 z-40 border-b border-gray-100 dark:border-slate-800 shadow-sm flex justify-between items-center px-8 max-w-[1280px] mx-auto w-full transition-all">
+<div class="flex-1 flex items-center">
+<div class="relative w-64 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-full border-outline-variant bg-surface-container-low text-on-surface focus:ring-primary focus:border-primary transition-all" placeholder="搜尋..." type="text"/>
+</div>
+<div class="md:hidden text-xl font-extrabold tracking-tight">FinTrack</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex bg-primary text-on-primary px-6 py-2 rounded-full font-button items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-[0_4px_12px_rgba(0,64,223,0.2)]">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Add Transaction
+                </button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full md:hidden" data-alt="A close up portrait of a professional individual looking confident. The lighting is soft and studio-like, suitable for a corporate avatar. The background is a clean, minimal gradient. Colors are warm and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKuw8sMGNdudmwOB9x5_WRvFMbGxdWXBGP7m4NZw3GltYzSm1D-rwB0Xc92XtDKtwl-6gpLaUMNsU0Q60WN0RKkhoEoxprOndcMSeviKjhjrcFrYN9HtVbXblnQvRWLwYA1l4FC68ra4JCZyyJumYr5CpVhWXpLqT9pQywnqKfEGRkWoQkyTHnOiPBuaU7G8IOtx3ahzRlJs2jgj55Gtz1XAcXtPh92wTTMCSqw8rX4C9Wq5qV3xG699YtRBFnyPmNEuura2wI59SZ"/>
+</div>
+</header>
+<!-- Dashboard Content -->
+<main class="flex-1 pt-24 px-4 md:px-8 pb-12 max-w-[1280px] w-full mx-auto flex flex-col gap-8">
+<!-- Summary Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Balance -->
+<div class="bg-primary-container text-on-primary-container rounded-[20px] p-8 shadow-[0_8px_24px_rgba(45,91,255,0.12)] relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div class="font-label-bold opacity-80 uppercase tracking-wider">總餘額</div>
+<div class="p-2 bg-white/20 rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container">account_balance_wallet</span>
+</div>
+</div>
+<div class="font-headline-lg text-display-lg relative z-10">NT$ 1,245,000</div>
+<div class="mt-4 flex items-center gap-2 text-sm relative z-10 opacity-90">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>較上月增加 12%</span>
+</div>
+</div>
+<!-- Monthly Spending -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-[20px] p-8 shadow-[0_4px_16px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-transform duration-300 group">
+<div class="flex justify-between items-start mb-6">
+<div class="font-label-bold text-on-surface-variant uppercase tracking-wider">本月支出</div>
+<div class="p-2 bg-error-container text-on-error-container rounded-lg">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+</div>
+<div class="font-headline-lg text-on-surface">NT$ 45,200</div>
+<div class="mt-4 flex items-center gap-2 text-sm text-error">
+<span class="material-symbols-outlined text-[16px]">trending_down</span>
+<span class="font-medium">較上月減少 5%</span>
+</div>
+</div>
+<!-- Monthly Income -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-[20px] p-8 shadow-[0_4px_16px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-transform duration-300 group">
+<div class="flex justify-between items-start mb-6">
+<div class="font-label-bold text-on-surface-variant uppercase tracking-wider">本月收入</div>
+<div class="p-2 bg-secondary-container text-on-secondary-container rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<div class="font-headline-lg text-on-surface">NT$ 185,000</div>
+<div class="mt-4 flex items-center gap-2 text-sm text-secondary">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-medium">較上月增加 8%</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Main Chart Area -->
+<section class="lg:col-span-2 bg-surface-container-lowest rounded-[20px] p-8 shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-surface-variant flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="font-headline-md text-on-surface">支出趨勢</h2>
+<p class="text-sm text-on-surface-variant mt-1">過去 30 天的活動</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-full bg-surface-variant text-on-surface-variant font-label-bold text-sm hover:bg-outline-variant transition-colors">每週</button>
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-bold text-sm shadow-sm">每月</button>
+</div>
+</div>
+<!-- Chart Placeholder using CSS -->
+<div class="flex-1 relative min-h-[300px] w-full mt-4 flex items-end pb-8">
+<!-- Y-axis labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between text-xs text-outline pr-4 pb-8">
+<span>$100k</span>
+<span>$75k</span>
+<span>$50k</span>
+<span>$25k</span>
+<span>$0</span>
+</div>
+<!-- Grid lines -->
+<div class="absolute left-12 right-0 top-0 h-full flex flex-col justify-between pb-8">
+<div class="w-full border-b border-surface-variant opacity-50"></div>
+<div class="w-full border-b border-surface-variant opacity-50"></div>
+<div class="w-full border-b border-surface-variant opacity-50"></div>
+<div class="w-full border-b border-surface-variant opacity-50"></div>
+<div class="w-full border-b border-surface-variant"></div>
+</div>
+<!-- Smooth Area Chart Approximation (CSS only) -->
+<div class="absolute left-12 right-0 bottom-8 h-[250px] flex items-end">
+<div class="w-full h-full relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full h-[80%] bg-gradient-to-t from-primary/20 to-transparent clip-path-chart"></div>
+<!-- Pseudo SVG path line via SVG -->
+<svg class="absolute bottom-0 left-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="text-primary" d="M0,80 Q10,70 20,80 T40,60 T60,50 T80,70 T100,40" fill="none" stroke="currentColor" stroke-width="2"></path>
+<path class="text-primary/10" d="M0,80 Q10,70 20,80 T40,60 T60,50 T80,70 T100,40 L100,100 L0,100 Z" fill="currentColor"></path>
+</svg>
+</div>
+</div>
+<!-- X-axis labels -->
+<div class="absolute left-12 right-0 bottom-0 flex justify-between text-xs text-outline pt-2">
+<span>1月</span>
+<span>2月</span>
+<span>3月</span>
+<span>4月</span>
+<span>5月</span>
+<span>6月</span>
+</div>
+</div>
+</section>
+<!-- Sidebar Content -->
+<div class="flex flex-col gap-8">
+<!-- Top Categories -->
+<section class="bg-surface-container-lowest rounded-[20px] p-8 shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-surface-variant">
+<h2 class="font-headline-md text-on-surface mb-6">熱門分類</h2>
+<div class="flex flex-col gap-6">
+<!-- Dining -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-secondary-container/20 text-secondary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<span class="font-label-bold text-on-surface">餐飲</span>
+</div>
+<span class="font-medium text-on-surface">NT$ 15,400</span>
+</div>
+<div class="h-3 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Travel -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-tertiary-container/20 text-tertiary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">flight</span>
+</div>
+<span class="font-label-bold text-on-surface">旅遊</span>
+</div>
+<span class="font-medium text-on-surface">NT$ 12,000</span>
+</div>
+<div class="h-3 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Housing -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary-container/20 text-primary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">home</span>
+</div>
+<span class="font-label-bold text-on-surface">居住</span>
+</div>
+<span class="font-medium text-on-surface">NT$ 25,000</span>
+</div>
+<div class="h-3 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Transfer Promo (Bento style filler) -->
+<section class="bg-gradient-to-br from-tertiary to-tertiary-container text-on-tertiary rounded-[20px] p-8 shadow-lg relative overflow-hidden flex-1 flex flex-col justify-center min-h-[200px]">
+<div class="absolute right-0 top-0 w-32 h-32 bg-white/10 rounded-full blur-xl translate-x-1/2 -translate-y-1/2"></div>
+<span class="material-symbols-outlined text-4xl mb-4 opacity-80">account_balance</span>
+<h3 class="font-headline-md mb-2 relative z-10">設定自動轉帳</h3>
+<p class="text-sm opacity-90 relative z-10 mb-6">簡化您的每月儲蓄計畫，享受無憂理財。</p>
+<button class="bg-white text-tertiary font-button py-2 px-4 rounded-full w-max hover:scale-105 transition-transform">立即設定</button>
+</section>
+</div>
+</div>
+<!-- Recent Transactions -->
+<section class="bg-surface-container-lowest rounded-[20px] p-8 shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-surface-variant">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-on-surface">最近交易</h2>
+<button class="text-primary font-button text-sm hover:underline flex items-center gap-1">查看全部 <span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-on-surface-variant font-label-bold border-b border-surface-variant uppercase tracking-wider text-sm">
+<th class="py-4 px-4 font-normal">交易對象</th>
+<th class="py-4 px-4 font-normal">分類</th>
+<th class="py-4 px-4 font-normal">日期</th>
+<th class="py-4 px-4 font-normal text-right">金額</th>
+</tr>
+</thead>
+<tbody class="text-on-surface">
+<tr class="border-b border-surface-variant/50 hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-outline group-hover:bg-primary-container group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<span class="font-medium">Apple Store</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="px-3 py-1 bg-surface-variant rounded-full text-xs font-label-bold text-on-surface-variant">電子產品</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant text-sm">2023年10月24日</td>
+<td class="py-4 px-4 text-right font-medium">- NT$ 35,900</td>
+</tr>
+<tr class="border-b border-surface-variant/50 hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-outline group-hover:bg-secondary-container group-hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<span class="font-medium">鼎泰豐</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="px-3 py-1 bg-surface-variant rounded-full text-xs font-label-bold text-on-surface-variant">餐飲</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant text-sm">2023年10月22日</td>
+<td class="py-4 px-4 text-right font-medium">- NT$ 2,450</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-outline group-hover:bg-tertiary-container group-hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined">flight</span>
+</div>
+<span class="font-medium">長榮航空</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="px-3 py-1 bg-surface-variant rounded-full text-xs font-label-bold text-on-surface-variant">旅遊</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant text-sm">2023年10月20日</td>
+<td class="py-4 px-4 text-right font-medium">- NT$ 18,500</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</body></html>

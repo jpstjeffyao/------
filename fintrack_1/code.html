@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinTrack - Quick Entry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#5d00c2",
+                        "inverse-primary": "#b8c3ff",
+                        "on-surface-variant": "#434656",
+                        "secondary-container": "#cd4800",
+                        "surface-bright": "#fbf8ff",
+                        "tertiary-fixed": "#ebdcff",
+                        "on-primary-container": "#efefff",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e2e1ef",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#f6ecff",
+                        "secondary-fixed": "#ffdbce",
+                        "inverse-on-surface": "#f0effd",
+                        "on-secondary-fixed": "#370e00",
+                        "tertiary": "#6e0de0",
+                        "on-surface": "#191b24",
+                        "surface-container": "#ededfa",
+                        "on-secondary-fixed-variant": "#802a00",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e7f4",
+                        "surface-dim": "#d9d9e6",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "on-tertiary-fixed": "#270058",
+                        "primary-fixed": "#dde1ff",
+                        "surface-tint": "#104af0",
+                        "inverse-surface": "#2e303a",
+                        "outline-variant": "#c4c5d9",
+                        "primary": "#0040df",
+                        "primary-container": "#2d5bff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#191b24",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e2e1ef",
+                        "on-primary-fixed": "#001355",
+                        "on-primary-fixed-variant": "#0035bd",
+                        "tertiary-fixed-dim": "#d4bbff",
+                        "background": "#fbf8ff",
+                        "tertiary-container": "#873cf9",
+                        "secondary": "#a33800",
+                        "outline": "#747688",
+                        "surface": "#fbf8ff",
+                        "surface-container-low": "#f3f2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "xl": "80px",
+                        "base": "8px",
+                        "lg": "48px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "button": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-bold": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "button": ["16px", { "lineHeight": "1", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .ambient-shadow-lg {
+            box-shadow: 0 16px 48px rgba(45, 91, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 right-0 w-full md:w-[calc(100%-18rem)] h-20 z-40 border-b border-gray-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm font-['Plus_Jakarta_Sans']">
+<div class="flex justify-between items-center px-8 max-w-[1280px] mx-auto w-full h-full">
+<div class="hidden text-2xl font-extrabold tracking-tight text-blue-600 dark:text-blue-400">FinTrack</div>
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-xl border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary transition-all text-body-md font-body-md" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-button text-button hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_4px_14px_rgba(0,64,223,0.3)] hover:shadow-[0_6px_20px_rgba(0,64,223,0.4)] hidden md:block">
+                    Add Transaction
+                </button>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors hover:scale-105 active:scale-95 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors hover:scale-105 active:scale-95 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container-high cursor-pointer hover:border-primary transition-colors" data-alt="A professional headshot of a confident person smiling warmly, lit softly in a modern, bright office setting. The aesthetic is clean, corporate yet approachable, with a subtle light-blue background that complements a high-contrast, modern UI palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWfcYU8BuPkFfpqfmzturir__qH_pq22gYsWIKFEW1vu7JwNLiq7XzPk3jodYQ_PQ3qyZ_cjVGXUSlZju4Lo4eZrWM-Yn_egjlI761nCZAcQGq3_bgM1_L0RL2Y_2pyFKz1AzzJ_Gju0tnbtOU-DwU5rD2I5X2_M0X1USFBE0IoUdlvThqfXU6tHMZrxzfZB1AZ7ySKuHd1-kDE-ta83KrOhhTB1v2XMSFDXIVeGUg5my9HIxNxwsbtjL1vN37cyBtzsBJaKWIrUbx"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden md:flex h-screen w-72 border-r fixed left-0 top-0 border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 font-['Plus_Jakarta_Sans'] antialiased shadow-[4px_0_24px_rgba(45,91,255,0.04)] flex-col gap-8 p-6 z-50">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">account_balance_wallet</span>
+</div>
+<div>
+<h1 class="text-2xl font-extrabold tracking-tight text-blue-600 dark:text-blue-400">FinTrack</h1>
+<p class="text-xs text-outline font-label-bold">Premium Account</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out active:scale-[0.98] transform rounded-xl font-label-bold" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out active:scale-[0.98] transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_box</span>
+                Quick Entry
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out active:scale-[0.98] transform rounded-xl font-label-bold" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+                Transactions
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out active:scale-[0.98] transform rounded-xl font-label-bold" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+                Analytics
+            </a>
+</nav>
+<div class="mt-auto p-4 rounded-2xl bg-surface-container-low border border-surface-container-high">
+<p class="text-sm font-body-md mb-3 text-on-surface-variant">Unlock more insights with Pro.</p>
+<button class="w-full py-2 bg-white border border-outline-variant rounded-xl text-primary font-button text-sm hover:bg-surface-bright transition-colors shadow-sm">
+                Upgrade Pro
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 pt-20 p-4 md:p-8 lg:p-12 min-h-screen flex items-center justify-center">
+<div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Amount & Numpad Column -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Large Amount Input Card -->
+<div class="glass-card ambient-shadow-lg rounded-[2rem] p-8 text-center bg-white relative overflow-hidden">
+<div class="absolute -top-16 -right-16 w-32 h-32 bg-primary-fixed rounded-full blur-3xl opacity-50"></div>
+<div class="absolute -bottom-16 -left-16 w-40 h-40 bg-tertiary-fixed rounded-full blur-3xl opacity-50"></div>
+<p class="text-on-surface-variant font-label-bold uppercase tracking-widest mb-4">Current Amount</p>
+<div class="flex items-center justify-center gap-2 mb-2">
+<span class="text-headline-lg font-headline-lg text-outline">$</span>
+<input class="text-display-lg font-display-lg text-on-surface bg-transparent border-none p-0 text-center focus:ring-0 w-full max-w-[200px]" readonly="" type="text" value="0.00"/>
+</div>
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-error-container text-on-error-container mt-4 cursor-pointer hover:bg-error hover:text-on-error transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+<span class="font-button text-sm">Expense</span>
+</div>
+</div>
+<!-- Digital Numpad -->
+<div class="grid grid-cols-3 gap-4">
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">1</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">2</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">3</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">4</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">5</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">6</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">7</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">8</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">9</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-surface-variant hover:scale-105 active:scale-95 transition-all shadow-sm">.</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 active:scale-95 transition-all shadow-sm">0</button>
+<button class="h-16 rounded-2xl bg-surface-container-lowest border border-surface-container-high text-headline-md font-headline-md text-on-surface hover:bg-error-container hover:text-on-error-container hover:scale-105 active:scale-95 transition-all shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+</div>
+</div>
+<!-- Details & Actions Column -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Bento Box for Details -->
+<div class="bg-white rounded-[2rem] p-8 ambient-shadow-lg flex flex-col gap-8 h-full border border-surface-container-low">
+<!-- Category Picker -->
+<div>
+<h3 class="text-headline-md font-headline-md mb-6">Select Category</h3>
+<div class="grid grid-cols-4 gap-4">
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed group-hover:scale-110 group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-all shadow-sm group-hover:shadow-md ring-4 ring-transparent group-hover:ring-secondary-fixed-dim">
+<span class="material-symbols-outlined text-3xl">restaurant</span>
+</div>
+<span class="font-label-bold text-on-surface-variant">Food</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed group-hover:scale-110 group-hover:bg-tertiary-container group-hover:text-on-tertiary-container transition-all shadow-sm group-hover:shadow-md">
+<span class="material-symbols-outlined text-3xl">shopping_bag</span>
+</div>
+<span class="font-label-bold text-on-surface-variant">Shopping</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed group-hover:scale-110 group-hover:bg-primary-container group-hover:text-on-primary-container transition-all shadow-sm group-hover:shadow-md">
+<span class="material-symbols-outlined text-3xl">flight</span>
+</div>
+<span class="font-label-bold text-on-surface-variant">Travel</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-error-container flex items-center justify-center text-on-error-container group-hover:scale-110 group-hover:bg-error group-hover:text-on-error transition-all shadow-sm group-hover:shadow-md">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+</div>
+<span class="font-label-bold text-on-surface-variant">Health</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:scale-110 group-hover:bg-outline group-hover:text-white transition-all shadow-sm group-hover:shadow-md">
+<span class="material-symbols-outlined text-3xl">home</span>
+</div>
+<span class="font-label-bold text-on-surface-variant">Housing</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:scale-110 group-hover:bg-outline group-hover:text-white transition-all shadow-sm group-hover:shadow-md">
+<span class="material-symbols-outlined text-3xl">directions_car</span>
+</div>
+<span class="font-label-bold text-on-surface-variant">Transport</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:scale-110 group-hover:bg-outline group-hover:text-white transition-all shadow-sm group-hover:shadow-md">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</div>
+<span class="font-label-bold text-on-surface-variant">Utilities</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-16 h-16 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:scale-110 transition-all border border-dashed border-outline">
+<span class="material-symbols-outlined text-3xl">add</span>
+</div>
+<span class="font-label-bold text-on-surface-variant">More</span>
+</button>
+</div>
+</div>
+<!-- Date & Account Selectors -->
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<div class="bg-surface-container-lowest border border-surface-container-high rounded-2xl p-4 flex items-center gap-4 cursor-pointer hover:border-primary-fixed transition-colors hover:shadow-sm">
+<div class="p-2 bg-surface-container-low rounded-lg text-primary">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<p class="text-xs font-label-bold text-outline uppercase tracking-wider mb-1">Date</p>
+<p class="font-body-md text-on-surface font-semibold">Today</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-surface-container-high rounded-2xl p-4 flex items-center gap-4 cursor-pointer hover:border-primary-fixed transition-colors hover:shadow-sm">
+<div class="p-2 bg-surface-container-low rounded-lg text-tertiary">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<div>
+<p class="text-xs font-label-bold text-outline uppercase tracking-wider mb-1">Account</p>
+<p class="font-body-md text-on-surface font-semibold">Visa ...4242</p>
+</div>
+</div>
+</div>
+<!-- Note Input -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">edit_note</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-2xl border border-surface-container-high bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md text-on-surface" placeholder="Add a note (optional)" type="text"/>
+</div>
+<!-- Save CTA -->
+<button class="w-full mt-2 py-5 rounded-2xl bg-primary text-on-primary font-button text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_8px_24px_rgba(0,64,223,0.3)] hover:shadow-[0_12px_32px_rgba(0,64,223,0.4)] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">check_circle</span>
+                        Save Transaction
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<div class="md:hidden fixed bottom-0 w-full bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 z-50 pb-safe shadow-[0_-4px_24px_rgba(45,91,255,0.04)]">
+<div class="flex justify-around items-center h-16">
+<a class="flex flex-col items-center justify-center w-full h-full text-slate-500 dark:text-slate-400 hover:text-blue-600" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-blue-600 dark:text-blue-400" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">add_box</span>
+<span class="text-[10px] font-bold">Quick Entry</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-slate-500 dark:text-slate-400 hover:text-blue-600" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+<span class="text-[10px] font-bold">Transactions</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-slate-500 dark:text-slate-400 hover:text-blue-600" href="#">
+<span class="material-symbols-outlined mb-1">leaderboard</span>
+<span class="text-[10px] font-bold">Analytics</span>
+</a>
+</div>
+</div>
+</body></html>

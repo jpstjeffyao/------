@@ -16,17 +16,17 @@ class Titan01(Boss):
         self.time_alive = 0.0
         self.vel.x = 30  # 初始移動速度
         
-    def _move(self, dt: float):
-        """在畫面上方左右緩慢漂浮"""
+    def _move(self, dt: float, player: pygame.sprite.Sprite):
+        """在畫面上方左右緩慢漂浮，並跟隨玩家移動"""
         self.time_alive += dt
-        self.pos.x += self.vel.x * dt
-        self.pos.y = self.base_y + math.sin(self.time_alive * 2) * 10
         
-        # 簡單的螢幕邊界反彈 (邏輯座標)
-        if self.pos.x > 280:
-            self.vel.x = -abs(self.vel.x)
-        elif self.pos.x < 180:
-            self.vel.x = abs(self.vel.x)
+        # 讓 Boss 維持在玩家右方一段距離 (例如 120 像素)
+        # 加上一點 sin 波的偏移，讓它看起來在漂浮巡邏
+        target_x = player.pos.x + 120 + math.sin(self.time_alive) * 40
+        
+        # 平滑移動追隨玩家
+        self.pos.x += (target_x - self.pos.x) * 2 * dt
+        self.pos.y = self.base_y + math.sin(self.time_alive * 2) * 10
 
     def _phase1_attack(self, dt: float, player):
         """Phase 1: 定期發射飛彈"""

@@ -96,7 +96,7 @@ class Boss(pygame.sprite.Sprite):
         elif self.phase == BossPhase.PHASE_3:
             self._phase3_attack(dt, player)
             
-        self._move(dt)
+        self._move(dt, player)
         self.rect.center = self.pos
 
     def _check_phase_transition(self):
@@ -140,7 +140,7 @@ class Boss(pygame.sprite.Sprite):
         pass
     def _phase3_attack(self, dt: float, player: pygame.sprite.Sprite):
         pass
-    def _move(self, dt: float):
+    def _move(self, dt: float, player: pygame.sprite.Sprite):
         pass
     def _on_phase_change(self):
         """階段切換時的視覺/音效回饋"""

@@ -134,7 +134,8 @@ class GameplayState(BaseState):
                     {"name": "Phase 2", "threshold": 0.6},
                     {"name": "Phase 3", "threshold": 0.3}
                 ]}
-                self.boss = Titan01(LOGICAL_WIDTH + 50, 50, boss_config, self.sprite_factory, self.enemy_bullets, self.effects)
+                spawn_x = self.player.pos.x + LOGICAL_WIDTH / 2 + 100
+                self.boss = Titan01(spawn_x, 50, boss_config, self.sprite_factory, self.enemy_bullets, self.effects)
                 self.boss_group.add(self.boss)
                 self.game.shared_data['boss_name'] = self.boss.name
                 

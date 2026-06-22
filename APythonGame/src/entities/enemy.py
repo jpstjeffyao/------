@@ -150,7 +150,7 @@ class Enemy(pygame.sprite.Sprite):
         if direction.length() > 0:
             direction = direction.normalize()
             
-        vel = direction * 150 # 敵人子彈速度
+        vel = direction * 250 # 敵人子彈速度 (提升至 250)
         bullet_image = self.sprite_factory.get("bullet_neon_pink")
         
         bullet = Projectile(self.pos, vel, self.damage, 3.0, 0, bullet_image, owner='enemy')
